@@ -1,0 +1,60 @@
+name: Build Android AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Prepare web files
+        run: |
+          mkdir -p www/images
+          cp index.html privacy.html www/
+          cp atm1.jpg atm2.jpg www/images/
+
+      - name: Install and add Android
+        run: |
+          npm install
+          npx cap add android
+
+      - name: Icons and version
+        run: |
+          pip install pillow
+          python3 mkicons.py
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          npx cap sync android
+
+      - name: Build signed release
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          ./gradlew bundleRelease assembleRelease \
+            -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/upload.jks \
+            -Pandroid.injected.signing.store.password=$KS_PASS \
+            -Pandroid.injected.signing.key.alias=upload \
+            -Pandroid.injected.signing.key.password=$KS_PASS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SelfSafe-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SelfSafe-APK-test
+          path: android/app/build/outputs/apk/release/app-release.apk
