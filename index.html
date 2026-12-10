@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Mangal",sans-serif;padding-bottom:84px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.srcb a{color:var(--g,#0f6b4f);word-break:break-word;text-decoration:underline}.srcb h3{margin:0 0 4px}</style>
 </head>
 <body>
 <style>
@@ -472,6 +472,30 @@ q:[
 ["कोणते SMS अलर्ट चालू ठेवावेत?","बँकेत तुमचा चालू मोबाइल नंबर नोंदलेला ठेवा, म्हणजे प्रत्येक व्यवहाराचा SMS येईल. नंबर बदलल्यास लगेच बँकेत अपडेट करा. अनोळखी डेबिटचा SMS आला तर लगेच कार्ड ब्लॉक करा."]
 ]}
 };
+var SRC={
+en:{h:"🔗 Official sources",d:"The RBI and government information in this app comes from these official pages. Self Safe is not a government or bank app.",
+ i:[["RBI circular: Limiting liability of customers in unauthorised electronic banking transactions (6 July 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI circular: Turn Around Time and compensation for failed transactions, incl. ATM (20 Sept 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["RBI Complaint Management System (CMS)","https://cms.rbi.org.in"],
+ ["National Cyber Crime Reporting Portal (Govt. of India)","https://cybercrime.gov.in"],
+ ["Reserve Bank of India","https://www.rbi.org.in"]]},
+hi:{h:"🔗 आधिकारिक स्रोत",d:"इस ऐप की RBI और सरकारी जानकारी इन आधिकारिक पेजों से ली गई है। Self Safe कोई सरकारी या बैंक का ऐप नहीं है।",
+ i:[["RBI सर्कुलर: अनधिकृत इलेक्ट्रॉनिक बैंकिंग लेन-देन में ग्राहक की सीमित ज़िम्मेदारी (6 जुलाई 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI सर्कुलर: असफल लेन-देन (ATM सहित) का समय और मुआवज़ा (20 सितंबर 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["RBI शिकायत पोर्टल (CMS)","https://cms.rbi.org.in"],
+ ["राष्ट्रीय साइबर क्राइम रिपोर्टिंग पोर्टल (भारत सरकार)","https://cybercrime.gov.in"],
+ ["भारतीय रिज़र्व बैंक","https://www.rbi.org.in"]]},
+mr:{h:"🔗 अधिकृत स्रोत",d:"या ॲपमधील RBI आणि सरकारी माहिती या अधिकृत पानांवरून घेतली आहे. Self Safe हे सरकारी किंवा बँकेचे ॲप नाही.",
+ i:[["RBI परिपत्रक: अनधिकृत इलेक्ट्रॉनिक बँकिंग व्यवहारांत ग्राहकाची मर्यादित जबाबदारी (6 जुलै 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI परिपत्रक: अयशस्वी व्यवहारांचा (ATM सह) कालावधी आणि भरपाई (20 सप्टेंबर 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["RBI तक्रार पोर्टल (CMS)","https://cms.rbi.org.in"],
+ ["राष्ट्रीय सायबर क्राईम रिपोर्टिंग पोर्टल (भारत सरकार)","https://cybercrime.gov.in"],
+ ["भारतीय रिझर्व्ह बँक","https://www.rbi.org.in"]]}};
+function srcHtml(){
+  var S=SRC[lang],h='<div class="card srcb"><h3>'+S.h+'</h3><small class="mute">'+S.d+'</small><ul style="margin:8px 0 0;padding-left:18px">';
+  S.i.forEach(function(x){h+='<li style="margin:6px 0"><a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a></li>'});
+  return h+'</ul></div>';
+}
 function guide(L){
   var G=GD[lang],h='<h2>'+G.h+'</h2><p class="hint">'+G.hint+'</p>';
   G.q.forEach(function(x){h+='<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'});
@@ -620,7 +644,7 @@ var FT={
 function footer(){
   var F=FT[lang],u='';
   try{u=location.href.split('#')[0];if(/^https?:\/\/localhost/.test(u)||location.protocol==='file:')u='https://play.google.com/store/apps/details?id=com.vasim.selfsafe'}catch(e){}
-  var h='';
+  var h=srcHtml();
   if(SPONSOR.name)h+='<div class="spon"><small class="mute">'+F.spon+'</small><br><b>'+esc(SPONSOR.name)+'</b>'+(SPONSOR.line?'<br>'+esc(SPONSOR.line):'')+'</div>';
   h+='<div class="share"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(F.msg+' '+u)+'">'+F.share+'</a></div><div class="copy">'+F.c+'</div>';
   $('foot').innerHTML=h;
