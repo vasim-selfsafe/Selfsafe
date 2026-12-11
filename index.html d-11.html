@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<!-- Self Safe © 2026 Vasim. All rights reserved. -->
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Vasim">
+<meta name="copyright" content="© 2026 Vasim. All rights reserved.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20120%20120%22%20width%3D%2264%22%20height%3D%2264%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M60%208%20L102%2024%20V58%20C102%2086%2084%20104%2060%20114%20C36%20104%2018%2086%2018%2058%20V24%20Z%22%20fill%3D%22%230f6b4f%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2240%22%20width%3D%2252%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2248%22%20width%3D%2252%22%20height%3D%227%22%20fill%3D%22%230f6b4f%22%20opacity%3D%22.85%22/%3E%3Crect%20x%3D%2241%22%20y%3D%2260%22%20width%3D%2211%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%23e0a21b%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2282%22%20r%3D%2214%22%20fill%3D%22%23e0a21b%22/%3E%3Cpath%20d%3D%22M77%2082%20L82%2087%20L91%2077%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>Self Safe – ATM Fraud se Bachein</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17261f;--mute:#5d6b63;--line:#e1e6df;--pri:#0f6b4f;--pri2:#e4f3ec;--warn:#b42318;--warn2:#fdecea;--amb:#8a5a00;--amb2:#fff4d6;--onpri:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#18231d;--ink:#e8f0eb;--mute:#9db0a5;--line:#2a3a31;--pri:#4cc79b;--pri2:#173428;--warn:#ff8a7d;--warn2:#3a1c19;--amb:#f3c969;--amb2:#352a10;--onpri:#06241a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Mangal",sans-serif;padding-bottom:84px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.srcb a{color:var(--g,#0f6b4f);word-break:break-word;text-decoration:underline}.srcb h3{margin:0 0 4px}</style>
+</head>
+<body>
+<style>
+header{background:#0f6b4f;color:#fff;padding:16px 16px 14px;padding-top:calc(16px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+@media(prefers-color-scheme:dark){header{background:#0c3b2c}}
+header h1{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.3px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+#h-tag{font-size:13px;opacity:.9}
+header p{margin:2px 0 10px;opacity:.92;font-size:14px}
+.lang{display:flex;gap:6px}
+.lang button{flex:1;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;padding:7px 4px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lang button.on{background:#fff;color:#0f6b4f}
+.sos{display:flex;gap:10px;align-items:center;background:var(--warn2);color:var(--warn);border:1px solid var(--warn);margin:12px 16px 0;padding:10px 12px;border-radius:12px}
+.sos div{flex:1;line-height:1.35}
+.sos small{display:block;font-size:14px;font-weight:500}
+.btn{display:inline-block;background:var(--warn);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px;white-space:nowrap;border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+@media(prefers-color-scheme:dark){.btn{color:#1a0b09}}
+.btn.g{background:var(--pri);color:var(--onpri)}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 120 120" width="46" height="46" aria-hidden="true" style="display:block;flex:none"><path d="M60 8 L102 24 V58 C102 86 84 104 60 114 C36 104 18 86 18 58 V24 Z" fill="#ffffff"/><rect x="34" y="40" width="52" height="34" rx="6" fill="#0f6b4f"/><rect x="34" y="48" width="52" height="7" fill="#ffffff" opacity=".85"/><rect x="41" y="60" width="11" height="8" rx="2" fill="#f2c14e"/><circle cx="84" cy="82" r="14" fill="#f2c14e"/><path d="M77 82 L82 87 L91 77" fill="none" stroke="#0f6b4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 id="h-title">Self Safe</h1><div id="h-tag"></div></div></div>
+  <p id="h-sub"></p>
+  <div class="lang" id="lang">
+    <button data-l="hi">हिन्दी</button><button data-l="mr">मराठी</button><button data-l="en">English</button>
+  </div>
+</header>
+<div class="sos"><div><b id="sos1"></b><small id="sos2"></small></div><a class="btn" href="tel:1930">📞 1930</a></div>
+
+<style>
+main{padding:14px 16px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:19px;margin:8px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:16px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:4px}
+.tag.ok{background:var(--pri2);color:var(--pri)}.tag.no{background:var(--warn2);color:var(--warn)}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.tip.f{border-top:0}
+.ph{display:flex;gap:8px;margin:2px 0 10px 30px}
+.ph img{flex:1;min-width:0;width:50%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tip i{font-style:normal;font-size:20px;line-height:1.3}
+.tip span{flex:1}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--mute)}
+details[open] summary::after{content:"－"}
+details p{margin:8px 0 0}
+details .how{background:var(--warn2);border-radius:10px;padding:8px 10px}
+details .safe{background:var(--pri2);border-radius:10px;padding:8px 10px}
+.hint{color:var(--mute);margin-top:-4px}
+</style>
+<main>
+  <section class="tab on" id="t-tips"></section>
+  <section class="tab" id="t-guide"></section>
+  <section class="tab" id="t-types"></section>
+  <section class="tab" id="t-help"></section>
+  <section class="tab" id="t-nums"></section>
+  <section class="tab" id="t-quiz"></section>
+</main>
+<footer id="foot"></footer>
+
+<style>
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;margin:0 0 10px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--onpri);font-weight:700;display:grid;place-items:center}
+ol.steps b.h{display:block;font-size:16px}
+ol.steps .row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ol.steps small,.mute{color:var(--mute)}
+.num{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 8px}
+.num>div{flex:1;min-width:0}
+.num b{display:block}
+.num small{color:var(--mute);word-break:break-word}
+.num a.call{background:var(--pri);color:var(--onpri);text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.num .n{font-weight:800;font-size:17px;color:var(--pri)}
+input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}
+.sub{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.right{border-color:var(--pri);background:var(--pri2)}
+.opt.wrong{border-color:var(--warn);background:var(--warn2)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:0 0 12px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.why{background:var(--pri2);border-radius:10px;padding:10px;margin:8px 0}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;text-align:center;color:var(--ink);font:inherit;cursor:pointer}
+.tile small{display:block;font-size:11.5px;line-height:1.25;color:var(--mute);margin-top:6px}
+.badge{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto;color:#fff;font-weight:800;font-size:12px;font-style:normal}
+.badge.big{width:56px;height:56px;margin:0;flex:none;font-size:13px}
+.bhead{display:flex;gap:12px;align-items:center;margin:0 0 4px}
+button.call{border:0;font:inherit;font-weight:700;cursor:pointer}
+footer{padding:4px 16px 18px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn.wa{background:#1a7f4b;color:#fff}
+.spon{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.copy{color:var(--mute);font-size:12.5px;text-align:center;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mute);font:inherit;font-size:10.5px;line-height:1.2;overflow-wrap:anywhere;padding:8px 1px 9px;cursor:pointer}
+nav button span{display:block;font-size:20px;line-height:1.2}
+nav button.on{color:var(--pri);font-weight:700}
+</style>
+<nav id="nav"></nav>
+
+<script>
+(function(){
+var T={
+en:{
+ sub:"Avoid ATM fraud. If it happens, complain at the right place, fast.",
+ sos1:"Money gone? Call within the first hour.",sos2:"Cyber Fraud Helpline: 1930",
+ nav:["Tips","Guide","Fraud types","Defrauded?","Helpline","Quiz"],
+ call:"Call",open:"Open",number:"Number",
+ tipsH:"Do this when using an ATM",
+ groups:[
+  ["ok","When you reach the ATM",[
+   ["💵","<b>Check the cash dispenser slot,</b> where the money comes out. Make sure no strip (patti) is stuck there that could trap your cash. <b>If any such strip is fitted, do not use this ATM.</b>"],
+   ["🔍","<b>Wiggle the card slot.</b> If it feels loose, different or has something attached (a skimmer), leave that ATM."],
+   ["⌨️","<b>Check the keypad</b> and the area above it for extra plates, tiny holes or a hidden camera. If you see any, don't use it."],
+   ["🏦","Prefer <b>ATMs inside bank branches</b> or with a guard. Avoid deserted, dark or CCTV-less ATMs."],
+   ["🚪","Only <b>one person at a time</b> inside. Ask people behind you to stand back."]]],
+  ["ok","While transacting",[
+   ["✋","<b>Cover the keypad with your hand</b> while entering your PIN, even if nobody seems to be watching."],
+   ["📵","Don't talk on the phone. <b>Refuse anyone offering 'help'</b>, even if they look like a guard or bank staff."],
+   ["💳","<b>Never hand over your card</b> and never accept someone else's. Card swapping is common."],
+   ["⏳","If cash or card gets <b>stuck</b>, stay there. Press Cancel and call your bank at once. Never use a number given by a stranger."]]],
+  ["ok","After the transaction",[
+   ["✅","Don't leave until the card is back and the screen shows complete. Then choose 'Another transaction? No'."],
+   ["📲","Check the <b>SMS alert</b> for every transaction. Keep alerts on and your mobile number updated with the bank."],
+   ["🧾","Don't leave the slip behind: <b>take it or tear it up.</b>"],
+   ["🔄","<b>Change your PIN</b> every few months. Avoid 1234, your birth date or mobile number."]]],
+  ["no","Never do this",[
+   ["⛔","Never share your <b>PIN, CVV, OTP or card number</b>. A bank never asks for them."],
+   ["⛔","Don't write your PIN on the card or keep it in your wallet."],
+   ["⛔","Don't call 'customer care' numbers stuck on an ATM. Use the number on the back of your card or the bank's official site."],
+   ["⛔","Don't install any link or app (AnyDesk, TeamViewer etc.) because someone asked you to."]]]
+ ],
+ typesH:"Common ATM frauds and how to avoid them",typesHint:"Tap to open 👇",how:"How it happens:",safe:"How to stay safe:",
+ types:[
+  ["🪪 Skimmer / card cloning","A fake device on the card slot steals your card data. A tiny camera or fake keypad records your PIN.","Wiggle the slot and keypad. Use chip cards. If in doubt, leave and tell the bank. You can also switch off online/international use of the card in your bank app."],
+  ["👀 Shoulder surfing","Someone behind you sees your PIN, then steals or swaps your card.","Always cover the keypad while typing your PIN. Ask people behind you to stand back."],
+  ["🔁 Card swap ('helpful' stranger)","A stranger says 'your card isn't working, let me try' and swaps it while watching your PIN.","Never give your card to anyone. If the card fails, go to the branch. Block the card immediately if it was swapped."],
+  ["🧲 Cash trapping / shutter jam","Something is fixed over the cash slot. Cash is counted but stuck, you think the machine is faulty and leave, and the fraudster removes the cash.","If cash doesn't come out, wait a little, check the slot and inform the bank at once. Keep the slip and SMS."],
+  ["☎️ Fake customer care number","A fake number on the ATM or on Google. The 'bank officer' asks for your OTP, PIN or card details and empties your account.","Use only the number on the back of your card, your passbook or the bank's official site/app. Customer care never asks for OTP or PIN."],
+  ["📞 Vishing / OTP calls","A call or SMS says 'your card will be blocked / update KYC' and asks for card number and OTP.","Hang up. Call the bank's official number yourself. Report suspicious calls/SMS on Sanchar Saathi (Chakshu)."],
+  ["📱 Remote access apps","'Install AnyDesk/TeamViewer to fix the problem or get a refund' and your phone is taken over.","Never install an app because someone asked. If you did, uninstall it at once and inform your bank."]
+ ],
+ helpH:"Got defrauded? Do this",helpB1:"⏱️ The faster you report, the better the chance of recovery.",helpB2:"The first hour matters most. Don't panic. Do these steps one by one.",
+ steps:[
+  ["Call 1930 immediately","The cyber fraud helpline helps stop the money from moving further. Keep the transaction ID, time and amount ready."],
+  ["Block your card","Use your bank's app/SMS or call the helpline. The numbers are in the Helpline tab."],
+  ["Save the evidence","Bank SMS, ATM slip, transaction ID, date and time, ATM location (address/photo), the caller's number. Take screenshots."],
+  ["File an online complaint","Report on the National Cyber Crime Portal. Note down your complaint number."],
+  ["Give a written complaint to the bank","Submit it at your home branch or by email and get an <b>acknowledgement</b>."],
+  ["Report to the police / file an FIR","Go to the nearest police station or cyber cell. In an emergency dial 112."],
+  ["Bank not responding? RBI Ombudsman","You must complain to the bank first. If you get no reply or are not satisfied, complain on RBI's CMS portal. For help dial the toll-free 14448."]
+ ],
+ rightsT:"⚖️ Your rights (RBI guidelines)",
+ rights:["<b>Zero liability:</b> if the fault isn't yours (bank/system lapse or third-party fraud) and you report to the bank <b>within 3 working days</b>, you lose nothing. After that, liability depends on RBI norms and bank policy.","<b>Failed ATM transaction (money debited, no cash):</b> the bank must refund within 5 working days. After that, <b>₹100 per day</b> compensation."],
+ rightsN:"Rules can change. Check RBI or your bank's site to be sure.",
+ numsH:"Helpline numbers",secNat:"National",secBank:"Bank card block / helpline",
+ nat:[["Cyber Fraud Helpline","1930","Report ATM/online/card fraud immediately"],["Police / Emergency","112",""],["RBI Contact Centre","14448","Complaint guidance and status. 24x7 IVRS"]],
+ links:[["Cyber Crime Portal","cybercrime.gov.in","https://cybercrime.gov.in"],["RBI Complaint Portal (CMS)","cms.rbi.org.in · crpc@rbi.org.in","https://cms.rbi.org.in"],["Sanchar Saathi (Chakshu)","Report suspicious call/SMS/WhatsApp · sancharsaathi.gov.in","https://sancharsaathi.gov.in"]],
+ search:"Search your bank (SBI, HDFC…)",nobank:"No bank found. Check the number on the back of your card.",
+ bankNote:"⚠️ Bank numbers can change. Match the number with the <b>back of your card or the bank's official site/app</b> before calling. Never trust random numbers stuck on an ATM or found on Google.",
+ quizH:"Test yourself",qOf:"Question",next:"Next question",res:"See result",again:"Play again",right:"Correct! ✅",wrong:"Wrong ❌",score:"Score",
+ m3:"Well done! You are fairly safe from ATM fraud. 👏",m2:"Not bad. Re-read the Tips and Fraud types tabs.",m1:"Please read the Tips tab. It could save you.",
+ quiz:[
+  ["At the ATM a stranger says 'your card isn't working, give it to me, I'll insert it'. What do you do?",["Give it, he's helping","Refuse, press Cancel, then go to the branch / call the bank","Tell him the PIN so he can enter it"],1,"In a card swap fraud, the card is switched and the PIN is seen under the pretext of help."],
+  ["Is it safe to call a 'customer care' number stuck on the ATM?",["Yes, it's written on the ATM so it must be right","No. Use the number on the back of your card or the bank's official site"],1,"Fraudsters stick fake numbers and then ask for OTP/PIN."],
+  ["A call says 'I'm from the bank, tell me the OTP for KYC'. What now?",["Tell the OTP, KYC is important","Hang up and confirm on the bank's official number","Tell only the last 3 digits"],1,"A bank never asks for your OTP, PIN or CVV."],
+  ["Money was debited at the ATM but no cash came out. First step?",["Nothing, it will come back by itself","Keep the slip/SMS and complain to the bank at once (refund due within 5 working days)","Withdraw again from another ATM"],1,"The bank must refund a failed transaction within 5 working days, else ₹100 per day."],
+  ["Money was stolen by fraud. Which number first?",["1930","Wait till tomorrow","Ask a friend first"],0,"1930 is the cyber fraud helpline. The sooner you report, the better the chance of freezing the money."]
+ ]
+},
+hi:{
+ sub:"ATM फ्रॉड से बचें, और फ्रॉड हो जाए तो जल्दी सही जगह शिकायत करें।",
+ sos1:"पैसे कट गए? पहले घंटे में ही कॉल करें।",sos2:"साइबर फ्रॉड हेल्पलाइन: 1930",
+ nav:["टिप्स","गाइड","फ्रॉड के तरीके","फ्रॉड हुआ?","हेल्पलाइन","क्विज़"],
+ call:"कॉल",open:"खोलें",number:"नंबर",
+ tipsH:"ATM इस्तेमाल करते समय ये करें",
+ groups:[
+  ["ok","ATM पर पहुँचने पर",[
+   ["💵","<b>जहाँ से पैसे निकलते हैं, उस जगह को जाँच लें।</b> कोई पट्टी तो नहीं लगी है जो आपके पैसे रोक ले। <b>इस तरह की कोई पट्टी लगी हो तो उस ATM का इस्तेमाल न करें।</b>"],
+   ["🔍","<b>कार्ड स्लॉट को हिलाकर देखें।</b> ढीला, अलग या कुछ लगा हुआ (स्किमर) लगे तो उस ATM को छोड़ दें।"],
+   ["⌨️","<b>कीपैड</b> और उसके ऊपर देखें कि कोई एक्स्ट्रा प्लेट, छोटा छेद या छुपा कैमरा तो नहीं है। हो तो इस्तेमाल न करें।"],
+   ["🏦","<b>बैंक ब्रांच के अंदर वाले</b> या गार्ड वाले ATM को चुनें। सुनसान, अँधेरे या बिना CCTV वाले ATM से बचें।"],
+   ["🚪","अंदर <b>एक समय में सिर्फ़ एक व्यक्ति</b> रहे। पीछे खड़े लोगों को दूर रुकने को कहें।"]]],
+  ["ok","ट्रांज़ैक्शन के दौरान",[
+   ["✋","<b>PIN डालते समय कीपैड को हाथ से ढक लें</b>, चाहे कोई देख रहा हो या नहीं।"],
+   ["📵","फ़ोन पर बात न करें। <b>'मदद' करने आए किसी को भी मना कर दें</b>, चाहे वह गार्ड या बैंक वाला जैसा लगे।"],
+   ["💳","<b>अपना कार्ड किसी को न दें</b> और किसी का दिया कार्ड न लें। कार्ड बदलने वाला फ्रॉड आम है।"],
+   ["⏳","कैश या कार्ड <b>अटक जाए</b> तो वहीं रुकें। कैंसिल दबाएँ और तुरंत अपने बैंक को कॉल करें, अजनबी के बताए नंबर पर कभी नहीं।"]]],
+  ["ok","ट्रांज़ैक्शन के बाद",[
+   ["✅","कार्ड वापस आने और स्क्रीन पर 'complete' दिखने तक न हटें। फिर 'Another transaction? No' दबाएँ।"],
+   ["📲","हर ट्रांज़ैक्शन का <b>SMS अलर्ट</b> देखें। अलर्ट चालू रखें और बैंक में मोबाइल नंबर अपडेट रखें।"],
+   ["🧾","स्लिप छोड़कर न जाएँ: <b>साथ ले जाएँ या फाड़ दें।</b>"],
+   ["🔄","<b>PIN</b> कुछ महीनों में बदलते रहें। 1234, अपनी जन्मतिथि या मोबाइल नंबर वाला PIN न रखें।"]]],
+  ["no","कभी न करें",[
+   ["⛔","<b>PIN, CVV, OTP या कार्ड नंबर</b> किसी को न बताएँ। बैंक कभी नहीं माँगता।"],
+   ["⛔","PIN कार्ड पर या पर्स में लिखकर न रखें।"],
+   ["⛔","ATM पर चिपके 'कस्टमर केयर' नंबर पर कॉल न करें। कार्ड के पीछे या बैंक की आधिकारिक साइट का नंबर इस्तेमाल करें।"],
+   ["⛔","किसी के कहने पर कोई लिंक या ऐप (AnyDesk, TeamViewer आदि) इंस्टॉल न करें।"]]]
+ ],
+ typesH:"आम ATM फ्रॉड और बचाव",typesHint:"खोलने के लिए टैप करें 👇",how:"कैसे होता है:",safe:"कैसे बचें:",
+ types:[
+  ["🪪 स्किमर / कार्ड क्लोनिंग","कार्ड स्लॉट पर नकली डिवाइस लगा होता है जो कार्ड का डेटा चुरा लेता है। छोटा कैमरा या नकली कीपैड आपका PIN देख लेता है।","स्लॉट और कीपैड हिलाकर देखें। चिप वाले कार्ड इस्तेमाल करें। शक हो तो ATM छोड़ें और बैंक को बताएँ। बैंक ऐप में कार्ड का ऑनलाइन/इंटरनेशनल इस्तेमाल बंद भी कर सकते हैं।"],
+  ["👀 शोल्डर सर्फिंग","कोई पीछे से आपका PIN देख लेता है, फिर कार्ड चुरा या बदल लेता है।","PIN हमेशा हाथ से ढककर डालें। पीछे खड़े लोगों को दूर रहने को कहें।"],
+  ["🔁 कार्ड स्वैप (मदद के बहाने)","अजनबी कहता है 'आपका कार्ड नहीं चल रहा, मैं डालता हूँ' और PIN देखकर कार्ड बदल देता है।","अपना कार्ड किसी को न दें। कार्ड न चले तो ब्रांच जाएँ। कार्ड बदल गया हो तो तुरंत ब्लॉक कराएँ।"],
+  ["🧲 कैश ट्रैपिंग / शटर जाम","कैश निकलने वाली जगह पर कुछ लगा होता है। पैसे गिन जाते हैं पर अटक जाते हैं, आप मशीन खराब समझकर चले जाते हैं और ठग बाद में निकाल लेता है।","कैश न आए तो थोड़ी देर रुकें, स्लॉट देखें और तुरंत बैंक को बताएँ। स्लिप और SMS संभालकर रखें।"],
+  ["☎️ नकली कस्टमर केयर नंबर","ATM पर या Google पर नकली नंबर होता है। 'बैंक वाला' OTP, PIN या कार्ड डिटेल माँगकर खाता खाली कर देता है।","सिर्फ़ कार्ड के पीछे, पासबुक या बैंक की आधिकारिक साइट/ऐप का नंबर इस्तेमाल करें। कस्टमर केयर कभी OTP या PIN नहीं माँगता।"],
+  ["📞 विशिंग / OTP कॉल","कॉल या SMS आता है 'कार्ड ब्लॉक हो जाएगा / KYC अपडेट करो' और कार्ड नंबर व OTP माँगा जाता है।","कॉल काट दें। बैंक के आधिकारिक नंबर पर खुद कॉल करके पूछें। संदिग्ध कॉल/SMS संचार साथी (चक्षु) पर रिपोर्ट करें।"],
+  ["📱 रिमोट एक्सेस ऐप","'रिफंड या समस्या ठीक करने के लिए AnyDesk/TeamViewer डालो' कहकर फ़ोन का कंट्रोल ले लिया जाता है।","किसी के कहने पर कोई ऐप इंस्टॉल न करें। हो गया हो तो तुरंत अनइंस्टॉल करें और बैंक को बताएँ।"]
+ ],
+ helpH:"फ्रॉड हो गया? ये करें",helpB1:"⏱️ जितनी जल्दी रिपोर्ट, पैसे वापस आने की उम्मीद उतनी ज़्यादा।",helpB2:"पहला घंटा सबसे ज़रूरी है। घबराएँ नहीं, ये स्टेप एक-एक करके करें।",
+ steps:[
+  ["तुरंत 1930 पर कॉल करें","साइबर फ्रॉड हेल्पलाइन पैसे को आगे जाने से रोकने में मदद करती है। ट्रांज़ैक्शन ID, समय और रकम तैयार रखें।"],
+  ["कार्ड ब्लॉक करवाएँ","बैंक के ऐप/SMS से या हेल्पलाइन पर कॉल करके। नंबर 'हेल्पलाइन' टैब में हैं।"],
+  ["सबूत सुरक्षित रखें","बैंक SMS, ATM स्लिप, ट्रांज़ैक्शन ID, तारीख-समय, ATM की जगह (पता/फ़ोटो), कॉल करने वाले का नंबर। स्क्रीनशॉट ले लें।"],
+  ["ऑनलाइन शिकायत दर्ज करें","राष्ट्रीय साइबर क्राइम पोर्टल पर रिपोर्ट करें। शिकायत नंबर नोट कर लें।"],
+  ["बैंक को लिखित शिकायत दें","होम ब्रांच में या ईमेल से दें और <b>पावती (acknowledgement)</b> ज़रूर लें।"],
+  ["पुलिस में रिपोर्ट / FIR","नज़दीकी थाने या साइबर सेल में जाएँ। आपात स्थिति में 112 डायल करें।"],
+  ["बैंक ने नहीं सुनी? RBI ओम्बड्समैन","पहले बैंक में शिकायत करना ज़रूरी है। जवाब न मिले या संतुष्ट न हों तो RBI के CMS पोर्टल पर शिकायत करें। मदद के लिए टोल-फ़्री 14448।"]
+ ],
+ rightsT:"⚖️ आपके अधिकार (RBI के नियम)",
+ rights:["<b>ज़ीरो लायबिलिटी:</b> अगर गलती आपकी नहीं है (बैंक/सिस्टम की चूक या थर्ड-पार्टी फ्रॉड) और आप <b>3 कार्यदिवस के अंदर</b> बैंक को बताते हैं, तो आपका कोई नुकसान नहीं। उसके बाद की सीमा RBI के नियम और बैंक की नीति पर निर्भर है।","<b>ATM ट्रांज़ैक्शन फेल (पैसे कटे, कैश नहीं मिला):</b> बैंक को 5 कार्यदिवस में पैसे लौटाने होते हैं। देरी पर <b>₹100 प्रति दिन</b> मुआवज़ा।"],
+ rightsN:"नियम बदल सकते हैं। पक्की जानकारी के लिए RBI या अपने बैंक की साइट देखें।",
+ numsH:"हेल्पलाइन नंबर",secNat:"राष्ट्रीय",secBank:"बैंक कार्ड ब्लॉक / हेल्पलाइन",
+ nat:[["साइबर फ्रॉड हेल्पलाइन","1930","ATM/ऑनलाइन/कार्ड फ्रॉड की तुरंत रिपोर्ट"],["पुलिस / इमरजेंसी","112",""],["RBI कॉन्टैक्ट सेंटर","14448","शिकायत की जानकारी और स्टेटस। 24x7 IVRS"]],
+ links:[["साइबर क्राइम पोर्टल","cybercrime.gov.in","https://cybercrime.gov.in"],["RBI शिकायत पोर्टल (CMS)","cms.rbi.org.in · crpc@rbi.org.in","https://cms.rbi.org.in"],["संचार साथी (चक्षु)","संदिग्ध कॉल/SMS/WhatsApp रिपोर्ट · sancharsaathi.gov.in","https://sancharsaathi.gov.in"]],
+ search:"अपना बैंक खोजें (SBI, HDFC…)",nobank:"कोई बैंक नहीं मिला। अपने कार्ड के पीछे का नंबर देखें।",
+ bankNote:"⚠️ बैंक के नंबर बदल सकते हैं। कॉल से पहले नंबर को <b>कार्ड के पीछे या बैंक की आधिकारिक साइट/ऐप</b> से मिला लें। ATM पर चिपके या Google पर मिले किसी भी नंबर पर भरोसा न करें।",
+ quizH:"अपनी जानकारी परखें",qOf:"सवाल",next:"अगला सवाल",res:"नतीजा देखें",again:"दोबारा खेलें",right:"सही! ✅",wrong:"गलत ❌",score:"स्कोर",
+ m3:"शाबाश! आप ATM फ्रॉड से काफ़ी हद तक सुरक्षित हैं। 👏",m2:"ठीक है, पर टिप्स और फ्रॉड के तरीके फिर से पढ़ लें।",m1:"टिप्स टैब ज़रूर पढ़ें, ये आपको बचा सकता है।",
+ quiz:[
+  ["ATM में एक अजनबी बोले 'आपका कार्ड नहीं चल रहा, मुझे दो, मैं डाल देता हूँ'। आप क्या करेंगे?",["कार्ड दे दूँगा, वो मदद कर रहा है","मना करूँगा, कैंसिल दबाकर ब्रांच जाऊँगा / बैंक को कॉल करूँगा","PIN बता दूँगा ताकि वो डाल सके"],1,"कार्ड स्वैप फ्रॉड में मदद के बहाने कार्ड बदल लिया जाता है और PIN देख लिया जाता है।"],
+  ["ATM पर चिपके 'कस्टमर केयर' नंबर पर कॉल करना सुरक्षित है?",["हाँ, ATM पर लिखा है तो सही होगा","नहीं। कार्ड के पीछे या बैंक की आधिकारिक साइट का नंबर इस्तेमाल करें"],1,"ठग नकली नंबर चिपका देते हैं और फिर OTP/PIN माँगकर पैसे निकाल लेते हैं।"],
+  ["कॉल आया 'मैं बैंक से बोल रहा हूँ, KYC के लिए OTP बताइए'। क्या करें?",["OTP बता दूँ, KYC ज़रूरी है","कॉल काट दूँ और बैंक के आधिकारिक नंबर पर खुद पूछूँ","सिर्फ़ आख़िरी 3 अंक बताऊँ"],1,"बैंक कभी OTP, PIN या CVV नहीं माँगता।"],
+  ["ATM से पैसे कट गए पर कैश नहीं मिला। सबसे पहले क्या करें?",["कुछ नहीं, अपने आप आ जाएँगे","स्लिप/SMS रखें और तुरंत बैंक में शिकायत करें (5 कार्यदिवस में रिफंड का नियम है)","दूसरे ATM से दोबारा निकाल लूँ"],1,"फेल ट्रांज़ैक्शन में बैंक को 5 कार्यदिवस में पैसे लौटाने होते हैं, वरना ₹100 प्रति दिन।"],
+  ["फ्रॉड से पैसे निकल गए। सबसे पहले कौन सा नंबर डायल करें?",["1930","कल तक रुकूँ","पहले किसी दोस्त से पूछूँ"],0,"1930 साइबर फ्रॉड हेल्पलाइन है। जितनी जल्दी रिपोर्ट, पैसे रोकने की उतनी ज़्यादा संभावना।"]
+ ]
+},
+mr:{
+ sub:"ATM फसवणुकीपासून वाचा, आणि फसवणूक झाली तर लवकर योग्य ठिकाणी तक्रार करा.",
+ sos1:"पैसे कापले गेले? पहिल्या तासातच कॉल करा.",sos2:"सायबर फसवणूक हेल्पलाइन: 1930",
+ nav:["टिप्स","मार्गदर्शन","फसवणुकीचे प्रकार","फसवणूक झाली?","हेल्पलाइन","क्विझ"],
+ call:"कॉल",open:"उघडा",number:"नंबर",
+ tipsH:"ATM वापरताना हे करा",
+ groups:[
+  ["ok","ATM वर पोहोचल्यावर",[
+   ["💵","<b>जिथून पैसे बाहेर येतात ती जागा तपासा.</b> तुमचे पैसे अडवणारी कोणतीही पट्टी लावलेली नाही ना, ते पाहा. <b>अशी कोणतीही पट्टी लावलेली असेल तर तो ATM वापरू नका.</b>"],
+   ["🔍","<b>कार्ड स्लॉट हलवून पाहा.</b> सैल, वेगळा किंवा काही लावलेले (स्किमर) वाटले तर तो ATM सोडा."],
+   ["⌨️","<b>कीपॅड</b> आणि त्याच्या वरच्या भागात जास्तीची प्लेट, लहान छिद्र किंवा लपवलेला कॅमेरा नाही ना ते पाहा. असेल तर वापरू नका."],
+   ["🏦","<b>बँक शाखेच्या आतला</b> किंवा गार्ड असलेला ATM निवडा. निर्जन, अंधाऱ्या किंवा CCTV नसलेल्या ATM पासून दूर राहा."],
+   ["🚪","आत <b>एका वेळी एकच व्यक्ती</b> असावी. मागच्या लोकांना लांब थांबायला सांगा."]]],
+  ["ok","व्यवहार करताना",[
+   ["✋","<b>PIN टाकताना कीपॅड हाताने झाका</b>, कोणी बघत नसले तरी."],
+   ["📵","फोनवर बोलू नका. <b>'मदत' करायला आलेल्या कोणालाही नकार द्या</b>, तो गार्ड किंवा बँकेचा माणूस वाटला तरी."],
+   ["💳","<b>तुमचे कार्ड कोणालाही देऊ नका</b> आणि कोणाचे दिलेले कार्ड घेऊ नका. कार्ड बदलण्याची फसवणूक सामान्य आहे."],
+   ["⏳","पैसे किंवा कार्ड <b>अडकले</b> तर तिथेच थांबा. कॅन्सल दाबा आणि लगेच तुमच्या बँकेला कॉल करा, अनोळखी व्यक्तीने दिलेल्या नंबरवर कधीही नाही."]]],
+  ["ok","व्यवहारानंतर",[
+   ["✅","कार्ड परत येईपर्यंत आणि स्क्रीनवर 'complete' दिसेपर्यंत हलू नका. मग 'Another transaction? No' दाबा."],
+   ["📲","प्रत्येक व्यवहाराचा <b>SMS अलर्ट</b> तपासा. अलर्ट चालू ठेवा आणि बँकेत मोबाइल नंबर अपडेट ठेवा."],
+   ["🧾","स्लिप तिथे टाकून जाऊ नका: <b>सोबत न्या किंवा फाडून टाका.</b>"],
+   ["🔄","<b>PIN</b> काही महिन्यांनी बदला. 1234, जन्मतारीख किंवा मोबाइल नंबरचा PIN ठेवू नका."]]],
+  ["no","हे कधीही करू नका",[
+   ["⛔","<b>PIN, CVV, OTP किंवा कार्ड नंबर</b> कोणालाही सांगू नका. बँक कधीही मागत नाही."],
+   ["⛔","PIN कार्डवर किंवा पाकिटात लिहून ठेवू नका."],
+   ["⛔","ATM वर चिकटवलेल्या 'कस्टमर केअर' नंबरवर कॉल करू नका. कार्डच्या मागचा किंवा बँकेच्या अधिकृत साइटवरचा नंबर वापरा."],
+   ["⛔","कोणी सांगितले म्हणून कोणतीही लिंक किंवा अॅप (AnyDesk, TeamViewer इ.) इन्स्टॉल करू नका."]]]
+ ],
+ typesH:"सामान्य ATM फसवणूक आणि बचाव",typesHint:"उघडण्यासाठी टॅप करा 👇",how:"कसे घडते:",safe:"कसे वाचावे:",
+ types:[
+  ["🪪 स्किमर / कार्ड क्लोनिंग","कार्ड स्लॉटवर बनावट डिव्हाइस लावलेले असते आणि ते कार्डचा डेटा चोरते. लहान कॅमेरा किंवा बनावट कीपॅड तुमचा PIN पाहतो.","स्लॉट आणि कीपॅड हलवून पाहा. चिप कार्ड वापरा. संशय आला तर ATM सोडा आणि बँकेला सांगा. बँक अॅपमध्ये कार्डचा ऑनलाइन/आंतरराष्ट्रीय वापर बंदही करता येतो."],
+  ["👀 शोल्डर सर्फिंग","कोणी मागून तुमचा PIN पाहतो, मग कार्ड चोरतो किंवा बदलतो.","PIN नेहमी हाताने झाकून टाका. मागच्या लोकांना लांब थांबायला सांगा."],
+  ["🔁 कार्ड स्वॅप (मदतीच्या बहाण्याने)","अनोळखी माणूस म्हणतो 'तुमचे कार्ड चालत नाही, मी टाकतो' आणि PIN पाहून कार्ड बदलतो.","तुमचे कार्ड कोणालाही देऊ नका. कार्ड चालले नाही तर शाखेत जा. कार्ड बदलले गेले असेल तर लगेच ब्लॉक करा."],
+  ["🧲 कॅश ट्रॅपिंग / शटर जॅम","पैसे बाहेर येण्याच्या जागेवर काहीतरी लावलेले असते. पैसे मोजले जातात पण अडकतात, तुम्ही मशीन बिघडले समजून निघून जाता आणि भामटा नंतर काढून घेतो.","पैसे आले नाहीत तर थोडा वेळ थांबा, स्लॉट तपासा आणि लगेच बँकेला कळवा. स्लिप आणि SMS जपून ठेवा."],
+  ["☎️ बनावट कस्टमर केअर नंबर","ATM वर किंवा Google वर बनावट नंबर असतो. 'बँकेचा अधिकारी' OTP, PIN किंवा कार्ड तपशील मागून खाते रिकामे करतो.","फक्त कार्डच्या मागचा, पासबुकवरचा किंवा बँकेच्या अधिकृत साइट/अॅपवरचा नंबर वापरा. कस्टमर केअर कधीही OTP किंवा PIN मागत नाही."],
+  ["📞 विशिंग / OTP कॉल","कॉल किंवा SMS येतो 'कार्ड ब्लॉक होईल / KYC अपडेट करा' आणि कार्ड नंबर व OTP मागितला जातो.","कॉल कट करा. बँकेच्या अधिकृत नंबरवर स्वतः कॉल करून विचारा. संशयास्पद कॉल/SMS संचार साथी (चक्षु) वर कळवा."],
+  ["📱 रिमोट अॅक्सेस अॅप","'रिफंड किंवा समस्या सोडवायला AnyDesk/TeamViewer टाका' सांगून फोनचा ताबा घेतला जातो.","कोणी सांगितले म्हणून कोणतेही अॅप इन्स्टॉल करू नका. झाले असेल तर लगेच अनइन्स्टॉल करा आणि बँकेला कळवा."]
+ ],
+ helpH:"फसवणूक झाली? हे करा",helpB1:"⏱️ जितक्या लवकर तक्रार, तितकी पैसे परत मिळण्याची शक्यता जास्त.",helpB2:"पहिला तास सर्वात महत्त्वाचा आहे. घाबरू नका, हे टप्पे एक-एक करून करा.",
+ steps:[
+  ["लगेच 1930 वर कॉल करा","सायबर फसवणूक हेल्पलाइन पैसे पुढे जाण्यापासून रोखण्यात मदत करते. व्यवहार ID, वेळ आणि रक्कम तयार ठेवा."],
+  ["कार्ड ब्लॉक करा","बँकेच्या अॅप/SMS ने किंवा हेल्पलाइनवर कॉल करून. नंबर 'हेल्पलाइन' टॅबमध्ये आहेत."],
+  ["पुरावे जपून ठेवा","बँक SMS, ATM स्लिप, व्यवहार ID, तारीख-वेळ, ATM चे ठिकाण (पत्ता/फोटो), कॉल करणाऱ्याचा नंबर. स्क्रीनशॉट घ्या."],
+  ["ऑनलाइन तक्रार नोंदवा","राष्ट्रीय सायबर क्राइम पोर्टलवर तक्रार करा. तक्रार क्रमांक लिहून ठेवा."],
+  ["बँकेला लेखी तक्रार द्या","मुख्य शाखेत किंवा ईमेलने द्या आणि <b>पोहोच पावती (acknowledgement)</b> नक्की घ्या."],
+  ["पोलिसांत तक्रार / FIR","जवळचे पोलीस ठाणे किंवा सायबर सेलमध्ये जा. आणीबाणीत 112 डायल करा."],
+  ["बँकेने ऐकले नाही? RBI लोकपाल","आधी बँकेकडे तक्रार करणे आवश्यक आहे. उत्तर मिळाले नाही किंवा समाधान झाले नाही तर RBI च्या CMS पोर्टलवर तक्रार करा. मदतीसाठी टोल-फ्री 14448."]
+ ],
+ rightsT:"⚖️ तुमचे हक्क (RBI चे नियम)",
+ rights:["<b>झीरो लायबिलिटी:</b> चूक तुमची नसेल (बँक/सिस्टमची चूक किंवा तृतीय-पक्ष फसवणूक) आणि तुम्ही <b>3 कामकाजाच्या दिवसांत</b> बँकेला कळवले, तर तुमचे काहीही नुकसान नाही. त्यानंतरची मर्यादा RBI चे नियम आणि बँकेचे धोरण यावर अवलंबून आहे.","<b>ATM व्यवहार अयशस्वी (पैसे कापले, रोख मिळाली नाही):</b> बँकेने 5 कामकाजाच्या दिवसांत पैसे परत करायचे असतात. उशीर झाल्यास <b>दररोज ₹100</b> भरपाई."],
+ rightsN:"नियम बदलू शकतात. खात्रीसाठी RBI किंवा तुमच्या बँकेची साइट पाहा.",
+ numsH:"हेल्पलाइन नंबर",secNat:"राष्ट्रीय",secBank:"बँक कार्ड ब्लॉक / हेल्पलाइन",
+ nat:[["सायबर फसवणूक हेल्पलाइन","1930","ATM/ऑनलाइन/कार्ड फसवणुकीची तात्काळ तक्रार"],["पोलीस / आणीबाणी","112",""],["RBI कॉन्टॅक्ट सेंटर","14448","तक्रार मार्गदर्शन आणि स्टेटस. 24x7 IVRS"]],
+ links:[["सायबर क्राइम पोर्टल","cybercrime.gov.in","https://cybercrime.gov.in"],["RBI तक्रार पोर्टल (CMS)","cms.rbi.org.in · crpc@rbi.org.in","https://cms.rbi.org.in"],["संचार साथी (चक्षु)","संशयास्पद कॉल/SMS/WhatsApp तक्रार · sancharsaathi.gov.in","https://sancharsaathi.gov.in"]],
+ search:"तुमची बँक शोधा (SBI, HDFC…)",nobank:"बँक सापडली नाही. तुमच्या कार्डच्या मागचा नंबर पाहा.",
+ bankNote:"⚠️ बँकांचे नंबर बदलू शकतात. कॉल करण्यापूर्वी नंबर <b>कार्डच्या मागे किंवा बँकेच्या अधिकृत साइट/अॅपवर</b> जुळवून पाहा. ATM वर चिकटवलेल्या किंवा Google वर मिळालेल्या कोणत्याही नंबरवर विश्वास ठेवू नका.",
+ quizH:"तुमची माहिती तपासा",qOf:"प्रश्न",next:"पुढचा प्रश्न",res:"निकाल पाहा",again:"पुन्हा खेळा",right:"बरोबर! ✅",wrong:"चूक ❌",score:"गुण",
+ m3:"शाब्बास! तुम्ही ATM फसवणुकीपासून बऱ्यापैकी सुरक्षित आहात. 👏",m2:"ठीक आहे, पण टिप्स आणि फसवणुकीचे प्रकार पुन्हा वाचा.",m1:"टिप्स टॅब नक्की वाचा, तो तुम्हाला वाचवू शकतो.",
+ quiz:[
+  ["ATM मध्ये एक अनोळखी माणूस म्हणतो 'तुमचे कार्ड चालत नाही, मला द्या, मी टाकतो'. तुम्ही काय कराल?",["कार्ड देईन, तो मदत करतोय","नकार देईन, कॅन्सल दाबून शाखेत जाईन / बँकेला कॉल करेन","PIN सांगेन म्हणजे तो टाकू शकेल"],1,"कार्ड स्वॅप फसवणुकीत मदतीच्या बहाण्याने कार्ड बदलले जाते आणि PIN पाहिला जातो."],
+  ["ATM वर चिकटवलेल्या 'कस्टमर केअर' नंबरवर कॉल करणे सुरक्षित आहे का?",["हो, ATM वर लिहिले आहे म्हणजे बरोबरच असेल","नाही. कार्डच्या मागचा किंवा बँकेच्या अधिकृत साइटवरचा नंबर वापरा"],1,"भामटे बनावट नंबर चिकटवतात आणि मग OTP/PIN मागून पैसे काढतात."],
+  ["कॉल आला 'मी बँकेतून बोलतोय, KYC साठी OTP सांगा'. काय कराल?",["OTP सांगेन, KYC महत्त्वाचे आहे","कॉल कट करेन आणि बँकेच्या अधिकृत नंबरवर स्वतः खात्री करेन","फक्त शेवटचे 3 अंक सांगेन"],1,"बँक कधीही OTP, PIN किंवा CVV मागत नाही."],
+  ["ATM मधून पैसे कापले पण रोख मिळाली नाही. सर्वात आधी काय कराल?",["काही नाही, आपोआप परत येतील","स्लिप/SMS जपून ठेवा आणि लगेच बँकेत तक्रार करा (5 कामकाजाच्या दिवसांत रिफंडचा नियम आहे)","दुसऱ्या ATM मधून पुन्हा काढेन"],1,"अयशस्वी व्यवहारात बँकेने 5 कामकाजाच्या दिवसांत पैसे परत करायचे असतात, नाहीतर दररोज ₹100."],
+  ["फसवणुकीने पैसे गेले. सर्वात आधी कोणता नंबर डायल कराल?",["1930","उद्यापर्यंत थांबेन","आधी मित्राला विचारेन"],0,"1930 ही सायबर फसवणूक हेल्पलाइन आहे. जितक्या लवकर तक्रार, तितकी पैसे रोखण्याची शक्यता जास्त."]
+ ]
+}};
+var BANKS=[
+{id:'sbi',n:'State Bank of India',s:'SBI',c:'#1f6fb2',call:['1800 1234','1800 2100','1800 11 2211','1800 425 3800'],fraud:['1800 11 1109'],email:['contactcentre@sbi.co.in'],web:'sbi.bank.in',note:'sbi'},
+{id:'hdfc',n:'HDFC Bank',s:'HDFC',c:'#1d4f91',call:['1800 1600','1800 2600'],sms:[['BLOCK DC 1234','7308080808']],web:'hdfc.bank.in'},
+{id:'icici',n:'ICICI Bank',s:'ICICI',c:'#b3442c',call:['1800 1080'],fraud:['1800 2662'],email:['customer.care@icicibank.com'],web:'icici.bank.in'},
+{id:'pnb',n:'Punjab National Bank',s:'PNB',c:'#a02a3a',call:['1800 1800','1800 2021','0120 2490000'],email:['care@pnb.co.in'],web:'pnb.bank.in'},
+{id:'bob',n:'Bank of Baroda',s:'BoB',c:'#d2691e',call:['1800 5700','1800 5000'],sms:[['BLOCK 1234','9223172141']],wa:['84338 88777'],web:'bankofbaroda.bank.in',note:'bob'},
+{id:'axis',n:'Axis Bank',s:'Axis',c:'#8c2a52',call:['1800 103 5577','1800 209 5577','1860 419 5555','1860 500 5555','022 6798 7700'],web:'axis.bank.in'},
+{id:'kotak',n:'Kotak Mahindra Bank',s:'Kotak',c:'#c0272d',call:['1860 266 2666'],web:'kotak.bank.in'},
+{id:'canara',n:'Canara Bank',s:'Canara',c:'#1b8a8f',call:['1800 1030'],email:['hocss1@canarabank.com'],web:'canarabank.bank.in',note:'canara'},
+{id:'union',n:'Union Bank of India',s:'Union',c:'#2b5aa0',call:['1800 22 22 44','1800 208 2244','1800 2333'],fraud:['1800 2222 43'],web:'unionbankofindia.bank.in'},
+{id:'bom',n:'Bank of Maharashtra',s:'BoM',c:'#c4531a',call:['1800 233 4526','1800 102 2636','020 26104400'],email:['mahasecure@bankofmaharashtra.bank.in'],web:'bankofmaharashtra.bank.in',note:'bom'},
+{id:'boi',n:'Bank of India',s:'BoI',c:'#2a6fb0',call:['1800 425 1112','1800 220 229','1800 103 1906'],web:'bankofindia.bank.in',note:'boi'},
+{id:'cbi',n:'Central Bank of India',s:'CBI',c:'#b8332b',call:['1800 3030','1800 22 1911'],sms:[['LOST <Account No.>','9967533228']],wa:['63648 61866'],email:['customercare@cboi.in'],web:'centralbank.bank.in',note:'cbi'},
+{id:'idbi',n:'IDBI Bank',s:'IDBI',c:'#1c7a5b',call:['1800 22 6999','1800 209 4324','1800 22 1070'],sms:[['BLOCK <Customer ID>','5676777']],email:['customercare@idbi.co.in'],web:'idbi.bank.in',note:'idbi'},
+{id:'indian',n:'Indian Bank',s:'Indian',c:'#1f5f9e',call:['1800 425 00000'],sms:[['BLOCK','09289592895']],email:['atmhotlist@indianbank.co.in'],web:'indianbank.bank.in',note:'indian'},
+{id:'iob',n:'Indian Overseas Bank',s:'IOB',c:'#23528a',call:['1800 890 4445','1800 425 4445'],web:'iob.bank.in'},
+{id:'psb',n:'Punjab & Sind Bank',s:'PSB',c:'#8a5a1f',call:[],sms:[['LOST 1234','8828554038']],web:'punjabandsind.bank.in',note:'psb'},
+{id:'yes',n:'Yes Bank',s:'YES',c:'#1a5fa8',call:['1800 1200'],web:'yes.bank.in'},
+{id:'idfc',n:'IDFC FIRST Bank',s:'IDFC',c:'#8f1f3d',call:['1800 10 888'],sms:[['BLOCK 1234','5676732']],web:'idfcfirst.bank.in'},
+{id:'federal',n:'Federal Bank',s:'Fed',c:'#c28a12',call:['1800 425 1199','1800 420 1199'],sms:[['BLOCK 1234','5676762']],web:'federalbank.co.in'},
+{id:'indusind',n:'IndusInd Bank',s:'IIB',c:'#8a2a2a',call:['1860 267 7777']},
+{id:'ippb',n:'India Post Payments Bank',s:'IPPB',c:'#c23b22',call:['155299','033 22029000'],fraud:['1800 8899 860'],web:'ippbonline.bank.in',note:'ippb'},
+{id:'mgb',n:'Maharashtra Gramin Bank',s:'MGB',c:'#2f7d4f',call:['0240 259 0050'],web:'mahagramin.bank.in',note:'mgb'}
+];
+var BX={
+en:{
+ pick:"Tap your bank to see its card-block and complaint details.",back:"← All banks",
+ call:"Call to block card / helpline",fraud:"Report fraud / unauthorised transaction",
+ sms:"Block by SMS (from your registered mobile)",sms4:"Replace 1234 with the last 4 digits of your card.",
+ email:"Email",wa:"WhatsApp",web:"Official website",
+ app:"Your bank's mobile app and net banking also have a 'Block card' option.",
+ copy:"Copy",copied:"Copied ✓",charged:"(charges may apply)",
+ ladderT:"Complaint steps for {b}",
+ ladder:["Block your card now: call {b} on a number above, or use its app/SMS.","Call 1930 and report on cybercrime.gov.in.","Give {b} a written complaint (branch or email) and take an acknowledgement.","No reply in 30 days, or not satisfied? Complain on the RBI CMS portal: cms.rbi.org.in (helpline 14448)."],
+ verify:"Numbers can change. Match with the back of your card or the bank's official site before calling.",
+ other:"Your bank isn't here? Use the number on the back of your card, and for fraud always call 1930.",
+ nocall:"No toll-free card-block number found in official sources. Use SMS/app or visit your branch, and call 1930 for fraud.",
+ notes:{
+  sbi:"Call 1800 1234, choose your language, then press 0 to block your ATM card, UPI or net banking.",
+  bob:"Call 1800 5700 / 1800 5000 and press 1 to report card loss, fraud or an unauthorised transaction.",
+  bom:"This helpline also takes complaints about failed ATM cash withdrawals.",
+  boi:"The first number (1800 425 1112) is the debit card hot-listing line.",
+  cbi:"Complaints can also be sent on the WhatsApp number below.",
+  idbi:"The first number (1800 22 6999) is for debit card blocking. Use your Customer ID in the SMS.",
+  indian:"SMS BLOCK to this number blocks all digital channels (debit card, net banking, mobile banking and UPI).",
+  canara:"Online channels or account can also be blocked by email from your registered email ID to blockchannels@canarabank.com, subject BLOCKACC 91XXXXXXXXXX (91 + your mobile number).",
+  ippb:"The toll-free number under 'Report fraud' is the dedicated line for blocking the card and unauthorised transactions.",
+  psb:"Send LOST 1234 to block permanently. TBLOCK 1234 blocks temporarily, UBLOCK 1234 unblocks.",
+  mgb:"Vidarbha Konkan Gramin Bank (Nagpur) merged into Maharashtra Gramin Bank on 1 May 2025, so old VKGB customers are now MGB customers. A dedicated card-block number was not found, so also visit your branch and call 1930."
+ }
+},
+hi:{
+ pick:"अपने बैंक पर टैप करें और उसके कार्ड ब्लॉक व शिकायत की जानकारी देखें।",back:"← सभी बैंक",
+ call:"कार्ड ब्लॉक / हेल्पलाइन के लिए कॉल करें",fraud:"फ्रॉड / अनधिकृत ट्रांज़ैक्शन की रिपोर्ट",
+ sms:"SMS से ब्लॉक करें (रजिस्टर्ड मोबाइल से)",sms4:"1234 की जगह अपने कार्ड के आख़िरी 4 अंक डालें।",
+ email:"ईमेल",wa:"WhatsApp",web:"आधिकारिक वेबसाइट",
+ app:"बैंक के मोबाइल ऐप और नेट बैंकिंग में भी 'कार्ड ब्लॉक' का विकल्प होता है।",
+ copy:"कॉपी",copied:"कॉपी हुआ ✓",charged:"(शुल्क लग सकता है)",
+ ladderT:"{b} की शिकायत के स्टेप",
+ ladder:["अभी कार्ड ब्लॉक करें: ऊपर दिए {b} के नंबर पर कॉल करें या उसका ऐप/SMS इस्तेमाल करें।","1930 पर कॉल करें और cybercrime.gov.in पर रिपोर्ट करें।","{b} को लिखित शिकायत दें (ब्रांच या ईमेल) और पावती लें।","30 दिन में जवाब न मिले या संतुष्ट न हों तो RBI CMS पोर्टल पर शिकायत करें: cms.rbi.org.in (हेल्पलाइन 14448)।"],
+ verify:"नंबर बदल सकते हैं। कॉल से पहले कार्ड के पीछे या बैंक की आधिकारिक साइट से मिला लें।",
+ other:"आपका बैंक यहाँ नहीं है? कार्ड के पीछे का नंबर इस्तेमाल करें, और फ्रॉड हो तो हमेशा 1930 पर कॉल करें।",
+ nocall:"आधिकारिक स्रोतों में कार्ड ब्लॉक का टोल-फ़्री नंबर नहीं मिला। SMS/ऐप इस्तेमाल करें या ब्रांच जाएँ, और फ्रॉड हो तो 1930 पर कॉल करें।",
+ notes:{
+  sbi:"1800 1234 पर कॉल करें, भाषा चुनें, फिर ATM कार्ड, UPI या नेट बैंकिंग ब्लॉक करने के लिए 0 दबाएँ।",
+  bob:"1800 5700 / 1800 5000 पर कॉल करें और कार्ड खोने, फ्रॉड या अनधिकृत ट्रांज़ैक्शन की रिपोर्ट के लिए 1 दबाएँ।",
+  bom:"ये हेल्पलाइन ATM से कैश न निकलने की शिकायतें भी लेती है।",
+  boi:"पहला नंबर (1800 425 1112) डेबिट कार्ड हॉटलिस्टिंग का है।",
+  cbi:"शिकायत नीचे दिए WhatsApp नंबर पर भी भेज सकते हैं।",
+  idbi:"पहला नंबर (1800 22 6999) डेबिट कार्ड ब्लॉक करने का है। SMS में अपनी Customer ID लिखें।",
+  indian:"इस नंबर पर SMS BLOCK भेजने से सभी डिजिटल चैनल (डेबिट कार्ड, नेट बैंकिंग, मोबाइल बैंकिंग और UPI) ब्लॉक हो जाते हैं।",
+  canara:"रजिस्टर्ड ईमेल से blockchannels@canarabank.com पर ईमेल भेजकर भी ऑनलाइन चैनल या खाता ब्लॉक कर सकते हैं, विषय: BLOCKACC 91XXXXXXXXXX (91 + आपका मोबाइल नंबर)।",
+  ippb:"'फ्रॉड रिपोर्ट' वाला टोल-फ़्री नंबर कार्ड ब्लॉक और अनधिकृत ट्रांज़ैक्शन के लिए अलग से बनी लाइन है।",
+  psb:"स्थायी रूप से ब्लॉक करने के लिए LOST 1234 भेजें। TBLOCK 1234 अस्थायी ब्लॉक, UBLOCK 1234 अनब्लॉक करता है।",
+  mgb:"विदर्भ कोंकण ग्रामीण बैंक (नागपुर) का 1 मई 2025 को महाराष्ट्र ग्रामीण बैंक में विलय हो गया, इसलिए पुराने VKGB ग्राहक अब MGB के ग्राहक हैं। कार्ड ब्लॉक का अलग नंबर नहीं मिला, इसलिए ब्रांच भी जाएँ और 1930 पर कॉल करें।"
+ }
+},
+mr:{
+ pick:"तुमच्या बँकेवर टॅप करा आणि कार्ड ब्लॉक व तक्रारीची माहिती पाहा.",back:"← सर्व बँका",
+ call:"कार्ड ब्लॉक / हेल्पलाइनसाठी कॉल करा",fraud:"फसवणूक / अनधिकृत व्यवहाराची तक्रार",
+ sms:"SMS ने ब्लॉक करा (नोंदणीकृत मोबाइलवरून)",sms4:"1234 च्या जागी तुमच्या कार्डचे शेवटचे 4 अंक टाका.",
+ email:"ईमेल",wa:"WhatsApp",web:"अधिकृत वेबसाइट",
+ app:"बँकेच्या मोबाइल अॅप आणि नेट बँकिंगमध्येही 'कार्ड ब्लॉक' पर्याय असतो.",
+ copy:"कॉपी",copied:"कॉपी झाले ✓",charged:"(शुल्क लागू शकते)",
+ ladderT:"{b} साठी तक्रारीचे टप्पे",
+ ladder:["आत्ता कार्ड ब्लॉक करा: वर दिलेल्या {b} च्या नंबरवर कॉल करा किंवा त्यांचे अॅप/SMS वापरा.","1930 वर कॉल करा आणि cybercrime.gov.in वर तक्रार नोंदवा.","{b} ला लेखी तक्रार द्या (शाखा किंवा ईमेल) आणि पोहोच पावती घ्या.","30 दिवसांत उत्तर मिळाले नाही किंवा समाधान झाले नाही तर RBI CMS पोर्टलवर तक्रार करा: cms.rbi.org.in (हेल्पलाइन 14448)."],
+ verify:"नंबर बदलू शकतात. कॉल करण्यापूर्वी कार्डच्या मागच्या बाजूशी किंवा बँकेच्या अधिकृत साइटशी जुळवून पाहा.",
+ other:"तुमची बँक इथे नाही? कार्डच्या मागचा नंबर वापरा, आणि फसवणूक झाली तर नेहमी 1930 वर कॉल करा.",
+ nocall:"अधिकृत स्रोतांत कार्ड ब्लॉकचा टोल-फ्री नंबर सापडला नाही. SMS/अॅप वापरा किंवा शाखेत जा, आणि फसवणूक झाली तर 1930 वर कॉल करा.",
+ notes:{
+  sbi:"1800 1234 वर कॉल करा, भाषा निवडा, मग ATM कार्ड, UPI किंवा नेट बँकिंग ब्लॉक करण्यासाठी 0 दाबा.",
+  bob:"1800 5700 / 1800 5000 वर कॉल करा आणि कार्ड हरवले, फसवणूक किंवा अनधिकृत व्यवहाराच्या तक्रारीसाठी 1 दाबा.",
+  bom:"ही हेल्पलाइन ATM मधून पैसे न निघाल्याच्या तक्रारीही घेते.",
+  boi:"पहिला नंबर (1800 425 1112) डेबिट कार्ड हॉटलिस्टिंगसाठी आहे.",
+  cbi:"तक्रार खाली दिलेल्या WhatsApp नंबरवरही पाठवता येते.",
+  idbi:"पहिला नंबर (1800 22 6999) डेबिट कार्ड ब्लॉक करण्यासाठी आहे. SMS मध्ये तुमचा Customer ID लिहा.",
+  indian:"या नंबरवर SMS BLOCK पाठवल्यास सर्व डिजिटल चॅनेल (डेबिट कार्ड, नेट बँकिंग, मोबाइल बँकिंग आणि UPI) ब्लॉक होतात.",
+  canara:"नोंदणीकृत ईमेलवरून blockchannels@canarabank.com वर ईमेल पाठवूनही ऑनलाइन चॅनेल किंवा खाते ब्लॉक करता येते, विषय: BLOCKACC 91XXXXXXXXXX (91 + तुमचा मोबाइल नंबर).",
+  ippb:"'फसवणूक तक्रार' मधील टोल-फ्री नंबर हा कार्ड ब्लॉक आणि अनधिकृत व्यवहारांसाठीची स्वतंत्र लाइन आहे.",
+  psb:"कायमचे ब्लॉक करण्यासाठी LOST 1234 पाठवा. TBLOCK 1234 तात्पुरते ब्लॉक करते, UBLOCK 1234 अनब्लॉक करते.",
+  mgb:"विदर्भ कोकण ग्रामीण बँकेचे (नागपूर) 1 मे 2025 रोजी महाराष्ट्र ग्रामीण बँकेत विलीनीकरण झाले, त्यामुळे जुने VKGB ग्राहक आता MGB चे ग्राहक आहेत. कार्ड ब्लॉकचा स्वतंत्र नंबर सापडला नाही, म्हणून शाखेतही जा आणि 1930 वर कॉल करा."
+ }
+}};
+var GD={
+en:{h:"Card & bank guide",hint:"Tap a question to see the answer.",note:"General information. Steps differ by bank, so confirm in your bank app or on the number printed on your card. Never type your card number, PIN or OTP anywhere in this app.",
+q:[
+["How do I activate a new ATM / debit card?","Most new cards work only after you set a PIN.<br>1. At your bank's ATM, insert the card and choose <b>PIN generation / Green PIN</b> (the name varies by bank), or<br>2. In your bank's mobile app or net banking: Cards, then Set PIN, or<br>3. Call the number on the back of your card or on the bank's official website (IVR).<br>Then make your first transaction (balance check or withdrawal) with the PIN. Never tell anyone your PIN, OTP or CVV, not even bank staff."],
+["Online, international or tap-to-pay not working on my new card?","As per RBI rules, a new card is usually enabled only for ATM and shop (POS) use in India at first. Online, international and tap-to-pay (contactless) are switched on by you in your bank app, net banking or ATM menu, and you can switch them off again anytime. This keeps your card safer."],
+["My card is about to expire, or has expired.","A card is valid till the last day of the month printed on it. Banks usually post a new card to your registered address before that.<br>• Not received? Ask at your branch or in your bank app to reissue it.<br>• Stop using the expired card and cut it through the chip and magnetic strip before throwing it away.<br>• Update the new card on any subscriptions or auto-payments linked to the old one.<br>Whether a reissue fee applies depends on your bank."],
+["I forgot my PIN.","Don't keep trying: the card can get blocked after a few wrong PINs. Set a new PIN at an ATM (PIN generation), in your bank app or net banking, or through the bank's IVR. Never write the PIN on the card or keep it in your wallet."],
+["My card is lost or stolen.","1. Block it immediately: open the <b>Helpline</b> tab and pick your bank.<br>2. Ask the bank for a new card.<br>3. Check your SMS and statement for transactions you didn't make and report them.<br>In third-party fraud, reporting within 3 working days means zero liability for you."],
+["My card got stuck in the ATM.","Don't walk away and don't accept 'help' from strangers. Press Cancel, wait a minute, and if the card doesn't come out, call your bank on the number on the back of your card or on its official website, not a number on a sticker or given by someone nearby. Block the card to be safe and ask for a replacement."],
+["Money was debited but no cash came out.","Don't panic. Keep the slip and SMS, and complain to your bank right away (app, branch or helpline). As per RBI, a failed ATM transaction should be refunded within 5 working days, or the bank pays you ₹100 for each day of delay. In most cases the money comes back automatically."],
+["How do I see or change my daily ATM limit?","The limit depends on your card type and bank. You can see it, and change it within the bank's maximum, in your bank app or net banking under Card settings, or ask at the branch. A lower limit is safer."],
+["Why was I charged for an ATM withdrawal?","Banks give a fixed number of free ATM transactions each month, and more at your own bank's ATMs than at other banks'. After that a fee applies, and a balance check at another bank's ATM can also count. Your bank's website or branch lists the current limit and fee."],
+["A caller says my card or KYC will be blocked and asks for an OTP.","It's a fraud call. Don't share your OTP, PIN, CVV or card number. Cut the call and, if you're worried, call the number on the back of your card yourself. If money has already gone, call 1930 at once."],
+["My bank didn't solve my complaint. What next?","1. Complain to your bank first (app, email or branch) and keep the complaint number.<br>2. If there's no reply in 30 days, or you're not satisfied, file on the RBI portal <b>cms.rbi.org.in</b>, or call <b>14448</b>.<br>Both are free."],
+["Which SMS alerts should I keep on?","Keep your current mobile number registered with the bank so you get an SMS for every transaction. If you change your number, update it at the bank right away. If an SMS shows a debit you didn't make, block your card immediately."]
+]},
+hi:{h:"कार्ड और बैंक गाइड",hint:"जवाब देखने के लिए सवाल पर टैप करें।",note:"यह सामान्य जानकारी है। बैंक के हिसाब से स्टेप अलग हो सकते हैं, इसलिए बैंक ऐप में या कार्ड के पीछे छपे नंबर पर पक्का कर लें। इस ऐप में कहीं भी अपना कार्ड नंबर, PIN या OTP न लिखें।",
+q:[
+["नया ATM / डेबिट कार्ड कैसे चालू करें?","ज़्यादातर नए कार्ड PIN बनाने के बाद ही चलते हैं।<br>1. बैंक के ATM में कार्ड डालकर <b>PIN generation / Green PIN</b> चुनें (नाम बैंक के हिसाब से अलग हो सकता है), या<br>2. बैंक के मोबाइल ऐप या नेट बैंकिंग में Cards, फिर Set PIN चुनें, या<br>3. कार्ड के पीछे छपे नंबर या बैंक की आधिकारिक वेबसाइट के नंबर (IVR) पर कॉल करें।<br>फिर PIN डालकर पहला लेन-देन (बैलेंस चेक या निकासी) करें। अपना PIN, OTP या CVV किसी को न बताएँ, बैंक वालों को भी नहीं।"],
+["नए कार्ड से ऑनलाइन, विदेश या टैप-टू-पे क्यों नहीं चल रहा?","RBI के नियम के अनुसार नया कार्ड शुरू में आमतौर पर सिर्फ़ भारत में ATM और दुकान की मशीन (POS) पर चलता है। ऑनलाइन, अंतरराष्ट्रीय और टैप-टू-पे (कॉन्टैक्टलेस) आप खुद बैंक ऐप, नेट बैंकिंग या ATM मेन्यू से चालू करते हैं, और कभी भी बंद भी कर सकते हैं। इससे कार्ड ज़्यादा सुरक्षित रहता है।"],
+["कार्ड की एक्सपायरी होने वाली है या हो गई है।","कार्ड पर छपे महीने के आखिरी दिन तक चलता है। बैंक आमतौर पर उससे पहले नया कार्ड आपके रजिस्टर्ड पते पर भेज देता है।<br>• न मिले तो ब्रांच में या बैंक ऐप में नया कार्ड माँगें।<br>• एक्सपायर कार्ड इस्तेमाल न करें और फेंकने से पहले चिप और मैग्नेटिक पट्टी के बीच से काट दें।<br>• पुराने कार्ड से जुड़े सब्सक्रिप्शन या ऑटो-पेमेंट में नया कार्ड अपडेट करें।<br>नए कार्ड का शुल्क लगेगा या नहीं, यह बैंक पर निर्भर है।"],
+["PIN भूल गए।","बार-बार कोशिश न करें, कुछ गलत PIN के बाद कार्ड ब्लॉक हो सकता है। ATM (PIN generation), बैंक ऐप/नेट बैंकिंग या बैंक के IVR से नया PIN बनाएँ। PIN कार्ड पर न लिखें और पर्स में भी न रखें।"],
+["कार्ड खो गया या चोरी हो गया।","1. तुरंत ब्लॉक करें: <b>हेल्पलाइन</b> टैब खोलकर अपना बैंक चुनें।<br>2. बैंक से नया कार्ड माँगें।<br>3. SMS और स्टेटमेंट में ऐसे लेन-देन देखें जो आपने नहीं किए, और उनकी रिपोर्ट करें।<br>तीसरे पक्ष के फ्रॉड में 3 कामकाजी दिन के अंदर बताने पर आपकी ज़िम्मेदारी शून्य रहती है।"],
+["कार्ड ATM में फँस गया।","वहाँ से न हटें और अनजान लोगों की 'मदद' न लें। Cancel दबाएँ, एक मिनट रुकें, और कार्ड न निकले तो कार्ड के पीछे के नंबर या बैंक की आधिकारिक वेबसाइट के नंबर से बैंक को कॉल करें। ATM पर चिपके स्टिकर के नंबर या पास खड़े व्यक्ति के बताए नंबर पर कॉल न करें। सुरक्षा के लिए कार्ड ब्लॉक कर दें और नया कार्ड माँगें।"],
+["पैसे कट गए लेकिन ATM से नहीं निकले।","घबराएँ नहीं। स्लिप और SMS संभालकर रखें और तुरंत बैंक में शिकायत करें (ऐप, ब्रांच या हेल्पलाइन)। RBI के नियम के अनुसार फेल ATM लेन-देन का पैसा 5 कामकाजी दिन में लौटना चाहिए, नहीं तो देरी के हर दिन के ₹100 बैंक को देने पड़ते हैं। ज़्यादातर मामलों में पैसा अपने-आप लौट आता है।"],
+["रोज़ की ATM लिमिट कैसे देखें या बदलें?","लिमिट कार्ड के प्रकार और बैंक पर निर्भर है। बैंक ऐप या नेट बैंकिंग में Card settings में देख सकते हैं और बैंक की अधिकतम सीमा के अंदर बदल सकते हैं, या ब्रांच में पूछें। लिमिट कम रखना ज़्यादा सुरक्षित है।"],
+["ATM से पैसे निकालने पर चार्ज क्यों कटा?","बैंक हर महीने कुछ ATM लेन-देन मुफ़्त देते हैं, और अपने बैंक के ATM पर संख्या दूसरे बैंकों के ATM से ज़्यादा होती है। उसके बाद शुल्क लगता है, और दूसरे बैंक के ATM पर बैलेंस चेक भी गिना जा सकता है। मौजूदा सीमा और शुल्क बैंक की वेबसाइट या ब्रांच में मिलेगा।"],
+["कोई फ़ोन पर कहता है कार्ड या KYC बंद हो जाएगा और OTP माँगता है।","यह फ्रॉड कॉल है। OTP, PIN, CVV या कार्ड नंबर न बताएँ। कॉल काट दें और चिंता हो तो कार्ड के पीछे के नंबर पर खुद कॉल करें। पैसे कट गए हों तो तुरंत 1930 पर कॉल करें।"],
+["बैंक ने शिकायत हल नहीं की, आगे क्या करें?","1. पहले बैंक में शिकायत करें (ऐप, ईमेल या ब्रांच) और शिकायत नंबर संभालकर रखें।<br>2. 30 दिन में जवाब न मिले या संतोष न हो तो RBI के पोर्टल <b>cms.rbi.org.in</b> पर शिकायत करें, या <b>14448</b> पर कॉल करें।<br>दोनों मुफ़्त हैं।"],
+["कौन से SMS अलर्ट चालू रखने चाहिए?","बैंक में अपना चालू मोबाइल नंबर रजिस्टर रखें ताकि हर लेन-देन का SMS आए। नंबर बदले तो तुरंत बैंक में अपडेट करें। अनजान डेबिट का SMS आए तो तुरंत कार्ड ब्लॉक करें।"]
+]},
+mr:{h:"कार्ड आणि बँक मार्गदर्शन",hint:"उत्तर पाहण्यासाठी प्रश्नावर टॅप करा.",note:"ही सर्वसाधारण माहिती आहे. बँकेनुसार स्टेप्स वेगळ्या असू शकतात, म्हणून बँक अॅपमध्ये किंवा कार्डच्या मागे छापलेल्या नंबरवर खात्री करा. या अॅपमध्ये कुठेही तुमचा कार्ड नंबर, PIN किंवा OTP लिहू नका.",
+q:[
+["नवीन ATM / डेबिट कार्ड कसे सुरू करायचे?","बहुतेक नवीन कार्ड PIN तयार केल्यावरच चालतात.<br>1. बँकेच्या ATM मध्ये कार्ड घालून <b>PIN generation / Green PIN</b> निवडा (नाव बँकेनुसार वेगळे असू शकते), किंवा<br>2. बँकेच्या मोबाइल अॅप किंवा नेट बँकिंगमध्ये Cards, मग Set PIN निवडा, किंवा<br>3. कार्डच्या मागे छापलेल्या नंबरवर किंवा बँकेच्या अधिकृत वेबसाइटवरील नंबरवर (IVR) कॉल करा.<br>नंतर PIN टाकून पहिला व्यवहार (बॅलन्स तपासणी किंवा पैसे काढणे) करा. तुमचा PIN, OTP किंवा CVV कोणालाही सांगू नका, बँकेच्या कर्मचाऱ्यांनाही नाही."],
+["नवीन कार्डवर ऑनलाइन, परदेशी किंवा टॅप-टू-पे का चालत नाही?","RBI च्या नियमानुसार नवीन कार्ड सुरुवातीला साधारणपणे फक्त भारतात ATM आणि दुकानातील मशीनवर (POS) चालते. ऑनलाइन, आंतरराष्ट्रीय आणि टॅप-टू-पे (कॉन्टॅक्टलेस) तुम्ही स्वतः बँक अॅप, नेट बँकिंग किंवा ATM मेनूमधून सुरू करता आणि कधीही बंदही करू शकता. यामुळे कार्ड अधिक सुरक्षित राहते."],
+["कार्डची मुदत संपत आहे किंवा संपली आहे.","कार्डवर छापलेल्या महिन्याच्या शेवटच्या दिवसापर्यंत ते चालते. बँक साधारणपणे त्याआधी नवीन कार्ड तुमच्या नोंदणीकृत पत्त्यावर पाठवते.<br>• मिळाले नाही तर शाखेत किंवा बँक अॅपमध्ये नवीन कार्ड मागा.<br>• मुदत संपलेले कार्ड वापरू नका आणि फेकण्यापूर्वी चिप आणि मॅग्नेटिक पट्टीतून कापून टाका.<br>• जुन्या कार्डशी जोडलेल्या सबस्क्रिप्शन किंवा ऑटो-पेमेंटमध्ये नवीन कार्ड अपडेट करा.<br>नवीन कार्डसाठी शुल्क लागेल की नाही ते बँकेवर अवलंबून आहे."],
+["PIN विसरलात.","वारंवार प्रयत्न करू नका, काही चुकीच्या PIN नंतर कार्ड ब्लॉक होऊ शकते. ATM (PIN generation), बँक अॅप/नेट बँकिंग किंवा बँकेच्या IVR द्वारे नवीन PIN तयार करा. PIN कार्डवर लिहू नका आणि पाकिटातही ठेवू नका."],
+["कार्ड हरवले किंवा चोरीला गेले.","1. लगेच ब्लॉक करा: <b>हेल्पलाइन</b> टॅब उघडून तुमची बँक निवडा.<br>2. बँकेकडून नवीन कार्ड मागा.<br>3. SMS आणि स्टेटमेंटमध्ये तुम्ही न केलेले व्यवहार तपासा आणि त्यांची तक्रार करा.<br>तिसऱ्या व्यक्तीकडून झालेल्या फसवणुकीत 3 कामकाजाच्या दिवसांत कळवल्यास तुमची जबाबदारी शून्य राहते."],
+["कार्ड ATM मध्ये अडकले.","तिथून हलू नका आणि अनोळखी लोकांची 'मदत' घेऊ नका. Cancel दाबा, एक मिनिट थांबा, आणि कार्ड बाहेर आले नाही तर कार्डच्या मागील नंबरवर किंवा बँकेच्या अधिकृत वेबसाइटवरील नंबरवर बँकेला कॉल करा. ATM वर चिकटवलेल्या स्टिकरवरील किंवा जवळच्या व्यक्तीने सांगितलेल्या नंबरवर कॉल करू नका. सुरक्षिततेसाठी कार्ड ब्लॉक करा आणि नवीन कार्ड मागा."],
+["पैसे कापले गेले पण ATM मधून आले नाहीत.","घाबरू नका. स्लिप आणि SMS जपून ठेवा आणि लगेच बँकेकडे तक्रार करा (अॅप, शाखा किंवा हेल्पलाइन). RBI च्या नियमानुसार अयशस्वी ATM व्यवहाराचे पैसे 5 कामकाजाच्या दिवसांत परत मिळायला हवेत, नाहीतर विलंबाच्या प्रत्येक दिवसाचे ₹100 बँकेला द्यावे लागतात. बहुतेक वेळा पैसे आपोआप परत येतात."],
+["रोजची ATM मर्यादा कशी पाहायची किंवा बदलायची?","मर्यादा कार्डचा प्रकार आणि बँकेवर अवलंबून असते. बँक अॅप किंवा नेट बँकिंगमध्ये Card settings मध्ये पाहता येते आणि बँकेच्या कमाल मर्यादेत बदलता येते, किंवा शाखेत विचारा. मर्यादा कमी ठेवणे जास्त सुरक्षित आहे."],
+["ATM मधून पैसे काढल्यावर चार्ज का कापला?","बँका दर महिन्याला काही ATM व्यवहार मोफत देतात, आणि स्वतःच्या बँकेच्या ATM वर ही संख्या इतर बँकांच्या ATM पेक्षा जास्त असते. त्यानंतर शुल्क लागते, आणि दुसऱ्या बँकेच्या ATM वर बॅलन्स तपासणीही मोजली जाऊ शकते. सध्याची मर्यादा आणि शुल्क बँकेच्या वेबसाइटवर किंवा शाखेत मिळेल."],
+["कोणी फोनवर म्हणतो कार्ड किंवा KYC बंद होईल आणि OTP मागतो.","हा फसवणुकीचा कॉल आहे. OTP, PIN, CVV किंवा कार्ड नंबर सांगू नका. कॉल कट करा आणि काळजी वाटल्यास कार्डच्या मागील नंबरवर स्वतः कॉल करा. पैसे गेले असतील तर लगेच 1930 वर कॉल करा."],
+["बँकेने तक्रार सोडवली नाही, पुढे काय?","1. आधी बँकेकडे तक्रार करा (अॅप, ईमेल किंवा शाखा) आणि तक्रार क्रमांक जपून ठेवा.<br>2. 30 दिवसांत उत्तर न मिळाल्यास किंवा समाधान न झाल्यास RBI च्या पोर्टलवर <b>cms.rbi.org.in</b> तक्रार करा, किंवा <b>14448</b> वर कॉल करा.<br>दोन्ही मोफत आहेत."],
+["कोणते SMS अलर्ट चालू ठेवावेत?","बँकेत तुमचा चालू मोबाइल नंबर नोंदलेला ठेवा, म्हणजे प्रत्येक व्यवहाराचा SMS येईल. नंबर बदलल्यास लगेच बँकेत अपडेट करा. अनोळखी डेबिटचा SMS आला तर लगेच कार्ड ब्लॉक करा."]
+]}
+};
+var SRC={
+en:{h:"🔗 Official sources",d:"The RBI and government information in this app comes from these official pages. Self Safe is not a government or bank app.",
+ i:[["RBI circular: Limiting liability of customers in unauthorised electronic banking transactions (6 July 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI circular: Turn Around Time and compensation for failed transactions, incl. ATM (20 Sept 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["Reserve Bank of India","https://www.rbi.org.in"]]},
+hi:{h:"🔗 आधिकारिक स्रोत",d:"इस ऐप की RBI और सरकारी जानकारी इन आधिकारिक पेजों से ली गई है। Self Safe कोई सरकारी या बैंक का ऐप नहीं है।",
+ i:[["RBI सर्कुलर: अनधिकृत इलेक्ट्रॉनिक बैंकिंग लेन-देन में ग्राहक की सीमित ज़िम्मेदारी (6 जुलाई 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI सर्कुलर: असफल लेन-देन (ATM सहित) का समय और मुआवज़ा (20 सितंबर 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["भारतीय रिज़र्व बैंक","https://www.rbi.org.in"]]},
+mr:{h:"🔗 अधिकृत स्रोत",d:"या ॲपमधील RBI आणि सरकारी माहिती या अधिकृत पानांवरून घेतली आहे. Self Safe हे सरकारी किंवा बँकेचे ॲप नाही.",
+ i:[["RBI परिपत्रक: अनधिकृत इलेक्ट्रॉनिक बँकिंग व्यवहारांत ग्राहकाची मर्यादित जबाबदारी (6 जुलै 2017)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"],
+ ["RBI परिपत्रक: अयशस्वी व्यवहारांचा (ATM सह) कालावधी आणि भरपाई (20 सप्टेंबर 2019)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0"],
+ ["भारतीय रिझर्व्ह बँक","https://www.rbi.org.in"]]}};
+function srcHtml(){
+  var S=SRC[lang],h='<div class="card srcb"><h3>'+S.h+'</h3><small class="mute">'+S.d+'</small><ul style="margin:8px 0 0;padding-left:18px">';
+  S.i.forEach(function(x){h+='<li style="margin:6px 0"><a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a></li>'});
+  return h+'</ul></div>';
+}
+function guide(L){
+  var G=GD[lang],h='<h2>'+G.h+'</h2><p class="hint">'+G.hint+'</p>';
+  G.q.forEach(function(x){h+='<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'});
+  h+='<p class="hint" style="margin-top:12px">'+G.note+'</p>';
+  $('t-guide').innerHTML=h;
+}
+var TABS=['tips','guide','types','help','nums','quiz'];
+var HTMLLANG={hi:'hi-IN',mr:'mr-IN',en:'en-IN'};
+var lang='hi',tab='tips',qi=0,score=0,bank=null;
+try{var sl=localStorage.getItem('atm-lang');if(T[sl])lang=sl}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+function tips(L){
+  var h='<h2>'+L.tipsH+'</h2>';
+  L.groups.forEach(function(g,gi){
+    h+='<div class="card"><span class="tag '+g[0]+'">'+g[1]+'</span>';
+    g[2].forEach(function(t,i){h+='<div class="tip'+(i?'':' f')+'"><i>'+t[0]+'</i><span>'+t[1]+'</span></div>';if(gi===0&&i===0)h+='<div class="ph"><img src="images/atm1.jpg" alt="ATM" loading="lazy"><img src="images/atm2.jpg" alt="ATM" loading="lazy"></div>'});
+    h+='</div>';
+  });
+  $('t-tips').innerHTML=h;
+}
+function types(L){
+  var h='<h2>'+L.typesH+'</h2><p class="hint">'+L.typesHint+'</p>';
+  L.types.forEach(function(t){
+    h+='<details><summary>'+t[0]+'</summary><p class="how"><b>'+L.how+'</b> '+t[1]+'</p><p class="safe"><b>'+L.safe+'</b> '+t[2]+'</p></details>';
+  });
+  $('t-types').innerHTML=h;
+}
+function help(L){
+  var act={
+   0:'<a class="btn" href="tel:1930">📞 '+L.call+' 1930</a><small>'+L.number+': 1930</small>',
+   3:'<a class="btn g" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in ↗</a>',
+   5:'<a class="btn g" href="tel:112">📞 '+L.call+' 112</a><small>'+L.number+': 112</small>',
+   6:'<a class="btn g" href="https://cms.rbi.org.in" target="_blank" rel="noopener">cms.rbi.org.in ↗</a><small>14448</small>'};
+  var h='<h2>'+L.helpH+'</h2><div class="card" style="background:var(--warn2);border-color:var(--warn)"><b style="color:var(--warn)">'+L.helpB1+'</b><div style="margin-top:6px">'+L.helpB2+'</div></div><ol class="steps">';
+  L.steps.forEach(function(s,i){
+    h+='<li><b class="h">'+s[0]+'</b>'+s[1]+(act[i]?'<div class="row">'+act[i]+'</div>':'')+'</li>';
+  });
+  h+='</ol><div class="card" style="background:var(--amb2);border-color:var(--amb)"><h3 style="color:var(--amb)">'+L.rightsT+'</h3><ul style="margin:6px 0 0;padding-left:20px">';
+  L.rights.forEach(function(r){h+='<li style="margin:4px 0">'+r+'</li>'});
+  h+='</ul><small class="mute">'+L.rightsN+'</small></div>';
+  $('t-help').innerHTML=h;
+}
+function nums(L){
+  var b=null;if(bank)BANKS.forEach(function(x){if(x.id===bank)b=x});
+  if(b){bankView(L,b);return}
+  var X=BX[lang];
+  var h='<h2>'+L.numsH+'</h2><div class="sub">'+L.secNat+'</div>';
+  L.nat.forEach(function(n){
+    h+='<div class="num"><div><b>'+n[0]+'</b><span class="n">'+n[1]+'</span>'+(n[2]?'<br><small>'+n[2]+'</small>':'')+'</div><a class="call" href="tel:'+n[1]+'">'+L.call+'</a></div>';
+  });
+  L.links.forEach(function(n){
+    h+='<div class="num"><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><a class="call" href="'+n[2]+'" target="_blank" rel="noopener">'+L.open+'</a></div>';
+  });
+  h+='<div class="sub">'+L.secBank+'</div><p class="mute" style="margin:0 0 6px">'+X.pick+'</p><input type="search" id="q" placeholder="'+L.search+'" aria-label="'+L.search+'"><div class="tiles" id="banks"></div><p class="mute">'+X.other+'</p><p class="mute" style="font-size:13px">'+L.bankNote+'</p>';
+  $('t-nums').innerHTML=h;
+  $('q').addEventListener('input',drawBanks);drawBanks();
+}
+function drawBanks(){
+  var L=T[lang],f=$('q').value.trim().toLowerCase(),out='';
+  BANKS.forEach(function(b){
+    if(f&&(b.n+' '+b.s).toLowerCase().indexOf(f)<0)return;
+    out+='<button class="tile" data-id="'+b.id+'"><i class="badge" style="background:'+b.c+'">'+esc(b.s)+'</i><small>'+esc(b.n)+'</small></button>';
+  });
+  var box=$('banks');
+  box.innerHTML=out||'<p class="mute" style="grid-column:1/-1">'+L.nobank+'</p>';
+  box.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){openBank(t.dataset.id)}});
+}
+function openBank(id){bank=id;nums(T[lang]);show('nums')}
+function closeBank(){bank=null;nums(T[lang]);show('nums')}
+function bankView(L,b){
+  var X=BX[lang];
+  function numRow(n){
+    var ch=/^(1860|0)/.test(n);
+    return '<div class="num"><div><span class="n">'+n+'</span>'+(ch?' <small>'+X.charged+'</small>':'')+'</div><a class="call" href="tel:'+n.replace(/[^\d]/g,'')+'">'+L.call+'</a></div>';
+  }
+  function copyRow(txt,show){
+    return '<div class="num"><div><span class="n" style="font-size:15px">'+esc(show||txt)+'</span></div><button class="call cp" data-copy="'+esc(txt)+'">'+X.copy+'</button></div>';
+  }
+  var h='<button class="btn g" id="back" style="margin-bottom:12px">'+X.back+'</button>';
+  h+='<div class="bhead"><i class="badge big" style="background:'+b.c+'">'+esc(b.s)+'</i><div><h2 style="margin:0">'+esc(b.n)+'</h2><small class="mute">'+X.verify+'</small></div></div>';
+  h+='<div class="sub">'+X.call+'</div>';
+  if(b.call&&b.call.length){b.call.forEach(function(n){h+=numRow(n)})}
+  else h+='<div class="card" style="background:var(--amb2);border-color:var(--amb)">'+X.nocall+'</div>';
+  if(b.note)h+='<div class="card" style="margin-top:6px">'+X.notes[b.note]+'</div>';
+  if(b.fraud&&b.fraud.length){h+='<div class="sub">'+X.fraud+'</div>';b.fraud.forEach(function(n){h+=numRow(n)})}
+  if(b.sms&&b.sms.length){
+    h+='<div class="sub">'+X.sms+'</div>';
+    b.sms.forEach(function(s){h+=copyRow(s[0],s[0]+'  →  '+s[1])});
+    if(b.sms.some(function(s){return /1234/.test(s[0])}))h+='<p class="mute" style="font-size:13px;margin:0 0 6px">'+X.sms4+'</p>';
+  }
+  if(b.wa&&b.wa.length){h+='<div class="sub">'+X.wa+'</div>';b.wa.forEach(function(n){h+=copyRow(n.replace(/\s/g,''),n)})}
+  if(b.email&&b.email.length){h+='<div class="sub">'+X.email+'</div>';b.email.forEach(function(m){h+=copyRow(m)})}
+  if(b.web)h+='<div class="sub">'+X.web+'</div><div class="num"><div><span class="n" style="font-size:15px">'+b.web+'</span></div><a class="call" href="https://'+b.web+'" target="_blank" rel="noopener">'+L.open+'</a></div>';
+  h+='<p class="mute" style="font-size:14px">'+X.app+'</p>';
+  h+='<div class="card" style="background:var(--warn2);border-color:var(--warn)"><h3 style="color:var(--warn)">'+X.ladderT.replace('{b}',esc(b.n))+'</h3><ol style="margin:6px 0 0;padding-left:20px">';
+  X.ladder.forEach(function(s){h+='<li style="margin:5px 0">'+s.replace(/\{b\}/g,esc(b.n))+'</li>'});
+  h+='</ol><div class="row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="tel:1930">📞 '+L.call+' 1930</a><a class="btn g" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in ↗</a></div></div>';
+  $('t-nums').innerHTML=h;
+  $('back').onclick=closeBank;
+  $('t-nums').querySelectorAll('.cp').forEach(function(c){c.onclick=function(){
+    var v=c.dataset.copy;
+    try{navigator.clipboard.writeText(v).then(function(){c.textContent=X.copied},function(){c.textContent=v})}catch(e){c.textContent=v}
+  }});
+}
+function quiz(){
+  var L=T[lang],Q=L.quiz,box=$('t-quiz');
+  var bar='<h2>'+L.quizH+'</h2><div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div>';
+  if(qi>=Q.length){
+    var msg=score>=4?L.m3:score>=2?L.m2:L.m1;
+    box.innerHTML=bar+'<div class="card"><h3>'+L.score+': '+score+'/'+Q.length+'</h3><p>'+msg+'</p><button class="btn g" id="again">'+L.again+'</button></div>';
+    $('again').onclick=function(){qi=0;score=0;quiz()};return;
+  }
+  var q=Q[qi],h=bar+'<div class="card"><small class="mute">'+L.qOf+' '+(qi+1)+'/'+Q.length+'</small><h3>'+esc(q[0])+'</h3>';
+  q[1].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
+  box.innerHTML=h+'<div id="fb"></div></div>';
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var ok=+b.dataset.k===q[2];if(ok)score++;
+    box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===q[2])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    $('fb').innerHTML='<div class="why"><b>'+(ok?L.right:L.wrong)+'</b><br>'+esc(q[3])+'</div><button class="btn g" id="nx">'+(qi+1<Q.length?L.next:L.res)+'</button>';
+    $('nx').onclick=function(){qi++;quiz()};
+  }});
+}
+function nav(){
+  var L=T[lang],ic=['🛡️','📖','🕵️','🚨','📞','🎯'],h='';
+  TABS.forEach(function(t,i){h+='<button data-t="'+t+'"'+(t===tab?' class="on"':'')+'><span>'+ic[i]+'</span>'+L.nav[i]+'</button>'});
+  $('nav').innerHTML=h;
+  $('nav').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.t==='nums'&&bank){bank=null;nums(T[lang])}show(b.dataset.t)}});
+}
+function show(t){
+  tab=t;
+  TABS.forEach(function(x){$('t-'+x).classList.toggle('on',x===t)});
+  $('nav').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+(t==='nums'&&bank?'bank-'+bank:t))}catch(e){}
+}
+
+var TAG={en:'Your safety, in your hands',hi:'अपनी सुरक्षा, अपने हाथ',mr:'तुमची सुरक्षा, तुमच्या हातात'};
+var SPONSOR={name:'',line:''};
+var FT={
+ en:{share:"📲 Share on WhatsApp",msg:"Protect yourself from ATM fraud, and know where to complain if it happens: Self Safe app",spon:"Sponsored by",c:"© 2026 Vasim. All rights reserved. Content and design may not be copied or republished without written permission."},
+ hi:{share:"📲 WhatsApp पर शेयर करें",msg:"ATM फ्रॉड से बचें और फ्रॉड हो जाए तो शिकायत कहाँ करें, जानें: Self Safe ऐप",spon:"प्रायोजक",c:"© 2026 Vasim. सर्वाधिकार सुरक्षित। लिखित अनुमति के बिना इसकी सामग्री और डिज़ाइन की नकल या पुनः प्रकाशन मना है।"},
+ mr:{share:"📲 WhatsApp वर शेअर करा",msg:"ATM फसवणुकीपासून वाचा आणि फसवणूक झाली तर तक्रार कुठे करायची ते जाणून घ्या: Self Safe अॅप",spon:"प्रायोजक",c:"© 2026 Vasim. सर्व हक्क राखीव. लेखी परवानगीशिवाय याची सामग्री आणि डिझाइन कॉपी किंवा पुन्हा प्रकाशित करण्यास मनाई आहे."}
+};
+function footer(){
+  var F=FT[lang],u='';
+  try{u=location.href.split('#')[0];if(/^https?:\/\/localhost/.test(u)||location.protocol==='file:')u='https://play.google.com/store/apps/details?id=com.vasim.selfsafe'}catch(e){}
+  var h=srcHtml();
+  if(SPONSOR.name)h+='<div class="spon"><small class="mute">'+F.spon+'</small><br><b>'+esc(SPONSOR.name)+'</b>'+(SPONSOR.line?'<br>'+esc(SPONSOR.line):'')+'</div>';
+  h+='<div class="share"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(F.msg+' '+u)+'">'+F.share+'</a></div><div class="copy">'+F.c+'</div>';
+  $('foot').innerHTML=h;
+}
+function setLang(l){
+  lang=l;var L=T[l];
+  try{localStorage.setItem('atm-lang',l)}catch(e){}
+  document.documentElement.lang=HTMLLANG[l];
+  $('h-sub').textContent=L.sub;$('h-tag').textContent=TAG[l];$('sos1').textContent=L.sos1;$('sos2').textContent=L.sos2;
+  document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+  tips(L);guide(L);types(L);help(L);nums(L);quiz();nav();footer();
+}
+document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+function route(){
+  var h=(location.hash||'').slice(1);
+  if(h.indexOf('bank-')===0&&BANKS.some(function(x){return x.id===h.slice(5)})){bank=h.slice(5);tab='nums'}
+  else if(TABS.indexOf(h)>-1){tab=h;if(h==='nums')bank=null}
+}
+route();setLang(lang);show(tab);
+window.addEventListener('hashchange',function(){route();nums(T[lang]);show(tab)});
+})();
+</script>
+</body>
+</html>
